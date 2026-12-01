@@ -1,0 +1,15 @@
+---
+---
+
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* Let the multi-line sidebar subtitle grow instead of overflowing the nav tabs (theme fixes it at 3rem). */
+#sidebar .site-subtitle {
+  height: auto;
+}

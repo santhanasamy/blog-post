@@ -1,7 +1,21 @@
 {
   "name": "Jekyll",
-  "image": "mcr.microsoft.com/devcontainers/jekyll:2-bullseye",
-  "onCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+  // bookworm (not bullseye): its /usr/local/bundle is group-writable by the
+  // `vscode` user; bullseye's is root-owned and causes Bundler::PermissionError.
+  "image": "mcr.microsoft.com/devcontainers/jekyll:2-bookworm",
+  "containerEnv": {
+    // Make Ruby/Bundler and Node/npm trust the system CA bundle, which
+    // includes the corporate proxy root CA installed by onCreateCommand.
+    "SSL_CERT_FILE": "/etc/ssl/certs/ca-certificates.crt",
+    "NODE_EXTRA_CA_CERTS": "/etc/ssl/certs/ca-certificates.crt",
+    // The corporate proxy is blocking prebuilt native gems (e.g. *-aarch64-linux-gnu.gem) with a
+    // 403, so install source gems and compile them locally instead.
+    // Remove this line on a network without the proxy for faster installs.
+    "BUNDLE_FORCE_RUBY_PLATFORM": "true"
+  },
+  // Trust the corporate proxy root CA (certs/proxy-root.pem) before any
+  // gem/npm downloads. update-ca-certificates only picks up *.crt files.
+  "onCreateCommand": "sudo cp ${containerWorkspaceFolder}/certs/proxy-root.pem /usr/local/share/ca-certificates/proxy-root.crt && sudo update-ca-certificates && git config --global --add safe.directory ${containerWorkspaceFolder}",
   "postCreateCommand": "bash .devcontainer/post-create.sh",
   "customizations": {
     "vscode": {
