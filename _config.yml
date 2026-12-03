@@ -23,7 +23,8 @@ tagline: >-
   <span style="display:block;">Recently I've been building agentic AI with Claude Code, Agent Skills and MCP, and earned the Claude Certified Architect – Professional certification.</span>
 
 description: >- # used by seo meta and the atom feed
-  A minimal, responsive and feature-rich Jekyll theme for technical writing.
+  Santhanasamy's engineering notebook: practical, step-by-step guides on mobile engineering,
+  agentic AI, LangChain, Claude Code and running local LLMs, including the errors I hit and how I fixed them.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
@@ -227,6 +228,7 @@ exclude:
   - purgecss.js
   - "*.config.js"
   - "package*.json"
+  - certs
 
 jekyll-archives:
   enabled: [categories, tags]

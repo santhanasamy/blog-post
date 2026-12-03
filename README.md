@@ -1,29 +1,44 @@
-# Chirpy Starter
+# Santhanasamy's Engineering Notebook
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+[![Pages deploy](https://github.com/santhanasamy/blog-post/actions/workflows/pages-deploy.yml/badge.svg)](https://github.com/santhanasamy/blog-post/actions/workflows/pages-deploy.yml)
 
-A minimal, ready-to-use template for creating a blog with the [**Chirpy**][chirpy] Jekyll theme. Get up and running in minutes with all critical files pre-configured.
+Source for my personal tech blog: **<https://santhanasamy.github.io/blog-post/>**
 
-## Why This Starter Exists
+I'm a mobile software engineer and architect. This blog is where I write down practical, step-by-step guides on things I've set up or figured out, including the errors I hit along the way and how I fixed them, so others can skip the trial and error.
 
-When installing Chirpy through [RubyGems.org][gem], Jekyll can only read a subset of theme files (`_data`, `_layouts`, `_includes`, `_sass`, `assets`) and limited `_config.yml` options from the gem. As a result, users cannot enjoy the full out-of-the-box experience that Chirpy offers.
+## What I write about
 
-To unlock all features, the following files must be present in your Jekyll site:
+- **Mobile engineering:** app architecture, performance and stability on iOS and Android
+- **Agentic AI:** AI agents, tool integrations, Claude Code, Agent Skills and MCP
+- **LLM frameworks:** LangChain and LCEL, with runnable examples
+- **Local and private AI:** running open models (GGUF, llama.cpp) on my own hardware
+- **Developer productivity:** automation and tooling that remove day-to-day friction
 
-```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
-```
+## How the site works
 
-This starter bundles those files from the latest **Chirpy** release along with a [CD][CD] workflow, so you can start writing immediately.
+- Built with [Jekyll](https://jekyllrb.com/) and the [Chirpy][chirpy] theme (installed as a gem, no local layout overrides).
+- Posts live in `_posts/` as Markdown named `YYYY-MM-DD-slug.md`. Sidebar pages live in `_tabs/`.
+- Every push to `main` runs `.github/workflows/pages-deploy.yml`: build, check internal links with `htmlproofer`, then deploy to GitHub Pages.
+- Mermaid diagrams (`mermaid: true` in front matter) are drawn in the browser. Comments use [giscus](https://giscus.app/), backed by this repo's GitHub Discussions.
 
-## Usage
+## Writing a new post
 
-Check out the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy/wiki).
+1. Add `_posts/YYYY-MM-DD-my-post.md` with front matter:
+
+   ```yaml
+   ---
+   title: My Post Title
+   date: 2026-12-02 18:00:00 -0500
+   categories: [AI, LangChain]
+   tags: [langchain, python]
+   mermaid: true        # only if the post has Mermaid diagrams
+   description: One-line summary used for SEO and the post preview.
+   ---
+   ```
+
+2. Preview locally with `bash tools/run.sh` and open <http://127.0.0.1:4000/blog-post/>.
+3. Run `bash tools/test.sh` for a production build and link check (the same check CI runs).
+4. Commit and push to `main`. The site updates in a few minutes.
 
 ## Local Dev Container (behind a corporate proxy)
 
@@ -53,15 +68,9 @@ This repo's `.devcontainer/devcontainer.json` is adjusted to work on a corporate
 > - On a network without the proxy, you can remove `BUNDLE_FORCE_RUBY_PLATFORM` for faster installs. The CA step is harmless to keep.
 > - The proper long-term fix is asking your IT/security team to allow `rubygems.org/gems/*` downloads.
 
-## Contributing
+## Credits and license
 
-This repository is automatically updated with new releases from the theme repository. If you encounter any issues or want to contribute to its improvement, please visit the [theme repository][chirpy] to provide feedback.
+The site is built on the [Chirpy][chirpy] Jekyll theme by Cotes Chung. The theme and starter files are published under the [MIT][mit] License. Blog post content is my own.
 
-## License
-
-This work is published under [MIT][mit] License.
-
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
 [chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
 [mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
